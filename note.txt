@@ -1,0 +1,102 @@
+ANGULAR
+--------------------
+1.Angular is a Typecript based front-end framework maintained by Angular for building single page  applications(SPA), enterprise applications, and progressive web apps.
+2.Angular cli installation: npm install -g @angular/cli
+3. Angular project creation : ng new project_name
+4. to run angular project :ng serve / ng s , vie output in  http://localhost:4200
+5. Angular project : file and folder structure
+    -.editorconfig: configuration file that helps maintain consistent coding styles across different editors and IDEs.
+    -.gitignore: used to ignore files/folders while adding to git.
+    -angular.json: main workspace configuration file  in angular project.
+        it tells the Angylar CLI  how to build, server, test and package your applications.
+    -package.json:npm configuration and meta data file for a project.
+    -node_modules: used to hold installed packages in offline mode.
+    -public folder:globally accessing content of a project.
+    -src: main angular project logic
+        -index.html: entry point of app 
+        -style.css: global style sheet
+        -main.ts :renders a standalone component as the application's root component in html page
+        -app folder : root component folder , which can be only viewd in angular app
+            -app.ts : component file -where can define logic.
+            -app.html: template file - used to design web page
+            -app.css : used to style component
+            -app.spec.ts- used to perform unit testing
+            -app.config.ts : used to add additional packages used in the project 
+            -app.routes.ts : used to define route / path for each component
+6. Decorartors : used to provide metadata . It starts with'@' symbol
+7.Component: component is the basic building block of an application. Each component controls a part of the user interface. and it consist of:
+    -HTML Templates : define the view 
+    -Typescript class - contain the logic 
+    -CSS styles -define the appearance
+    -creating a component: ng g c component_name
+8.Routing in angular 
+    -use app.routes.ts file to define route for component.
+    -route should be inside routes array, route defined as an object, it consist of 'path' , 'component' key to define the route.
+    -use 'router-outlet' selector inside the root component view in order to  change html page based on url of angular application.
+    -'routerLink' attribute used to redirect from one page o another without page reloading.
+9.Data Binding:used to share data inside a component
+    -One way Binding: data pass from one direction at  a time .
+        -Component (ts) file to view(html) file
+            -Interpolation: {{class property}}
+            -property Binding: [attribute_name]="class_property"
+        -View to component
+            -Event Binding:(event_name)="function_call"
+            -Event binding with $event:(event_name)="function_call($event)"
+            --event binding with template reference variable(#variable_name):
+            (event_name)="function_call(variable_name)
+    -Two Way Binding : data pass from both direction at same time. 'ngModel' directive to get data from input tag,
+    Import 'FormsModule' in component inorder to perform 2 way binding, Inside the component create property to store data input in html form.syntax: [(ngModel)]="class_property"
+10.control flow statements:are starts with '@' symbol they used only in html page.
+    -@if,@else
+    -@for
+    -@switch
+11.Angular directives: class used to add behaviours to html elements
+    --Component directive: used to display component in webpage (component selector)
+    --structural directive: similar to control flow statements , they are starts with *, ex: *if,*switch,*for
+    --attribute directive: used to change appearance/style of html elements, ex:ngClass
+12.Dependency Injection: used to inject dependent class into another so it can access dependent class property and methods, using inject method from angular/core 
+    -syntax : inject(dependent_class_name)
+13.Services:Used to share common logic between components in angular.
+    -create angular Services: ng g s folder_name/Service_name
+    -Common uses of Services: API calls, Data sharing between components, Authntication and authorization, State management.
+14.Parent-child communication:Using Input & Output Decorators , we have to use both decorators in child component.
+    -Parent to child communication using @Input(): The parent passes data to the child component through an input property
+    -Child to parent communication using @Output() and EventEmitter:The child emits an event , and the parent listens to it.
+15.Component life cycle methods/Life cycle hooks in angular 
+    -Phases
+        -Constructor :used for dependency Injection and basic initialization.
+        -ngOnChanges():Called whenever an @Input() property value changes.
+        -ngOnInit():called once after angular initializes component inputs.Used for API calls,initial data load, initialise form.
+        -ngDoCheck():called during every change detection cycle
+        -ngAfterContentInit():called once after external content is projected using ng-content
+        -ngAfterContentChecked():called after angular check projected content
+        -ngAfterViewInit():called after component view and child view initialized.
+        -ngOnDestroy():called just before angular destroy component.
+16.Pipes:used to transform data into another format in component template without changing actual data.
+    -2 types 
+        -Predefined pipes : Date,AsyncPipe,CurrencyPipe,JsonPipe
+        -Customized Pipes : ng g p folder_name/pipe_name
+17.Asynchronous function handling in Angular:uses RxJS (Reactive exstension for javascript) library of angular.Angular Uses 'Observable' to resolve Asynchronous function.
+    -Observable: can solve multiple async functions at a time. Is an object that produces stream of data and others can subscribe it.
+    -To resolv Observable use 'subscribe' method, we can pass callbacl/object  as subscribe method Argument.
+        -using callback: when we have only success response
+        -using partial Observable object: when we need both both success and client errors. use next key return success response and error key to return client error response 
+18.API call in Angular/l use 'HttpClient' class methods , which return Observable, Provide HttpClient to app  config then only we can use httpclient class in project.
+19.Signal:are reactive state management feature,when it's vlue changes it automatically notifies the angular
+    -create signals component:call signal(initial_value)
+    -Updating signal:
+        -asign a value to signal using set method:signal_name.set(value)
+        -update value using its previous value using update method:signal_name.update(callback)
+    -read a signal use it calling function:signal_name()
+ 20.Modules: are used to group components, not standalone components they are part of Modules.   
+21. Lazy Loading :loading the content of web pages whenever it requires. It used to  reduce initial website loading time.
+    -generate module in angular with routing features : ng g m module_name --routing 
+    -generating component inside a module : ng g c module_name/component_name  --no-standalone
+    -lazy load a module in angular: define lazy load steps inside  app.routes.ts file, using the command:
+        {
+            path: 'module-path',loadChildren:()=>import('module-path').then(m=>m.module_name.ts)
+        }
+22.Route Guard: used to protect route from unAuthorized access. It controls naviagation to a route bsed on whether 
+the user is authenticated or not .
+    -canActivate:it helps to determine whether a route cab be actiavted or not based on a condition.
+        -ng g g folder_name/guard_name
